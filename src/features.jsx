@@ -256,17 +256,31 @@ export function Composer({placeholder,onSend}){
     <button className="yk-primary" disabled={!draft.trim()} type="submit">发送</button>
   </form>;
 }
+const SHEET_EXIT_MS=400;
+
 function Sheet({title,onClose,children}){
   const sheet=useRef(null);
+  const closeTimer=useRef(null);
+  const [closing,setClosing]=useState(false);
   useEffect(()=>{
     const previous=document.activeElement;
     sheet.current?.focus();
-    return()=>{if(previous?.isConnected)previous.focus();};
+    return()=>{
+      window.clearTimeout(closeTimer.current);
+      if(previous?.isConnected)previous.focus();
+    };
   },[]);
-  return <div className="yk-sheet-layer" onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onClose();}}}>
-    <button className="yk-sheet-backdrop" type="button" aria-label="关闭弹窗" tabIndex={-1} onClick={onClose}/>
-    <section className="yk-sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={sheet}>
-      <header><h2>{title}</h2><button className="yk-icon-button" type="button" aria-label="关闭" onClick={onClose}><Icon name="close"/></button></header>
+  function dismiss(){
+    if(closeTimer.current!==null)return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){onClose();return;}
+    setClosing(true);
+    closeTimer.current=window.setTimeout(onClose,SHEET_EXIT_MS);
+  }
+  return <div className="yk-sheet-layer" data-closing={closing} style={{'--yk-sheet-exit':`${SHEET_EXIT_MS}ms`}}
+    onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();dismiss();}}}>
+    <button className="yk-sheet-backdrop" type="button" aria-label="关闭弹窗" tabIndex={-1} onClick={dismiss}/>
+    <section className="yk-sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={sheet} inert={closing||undefined}>
+      <header><h2>{title}</h2><button className="yk-icon-button" type="button" aria-label="关闭" onClick={dismiss}><Icon name="close"/></button></header>
       {children}
     </section>
   </div>;

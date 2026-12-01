@@ -138,7 +138,7 @@ function hydrateFigmaStyles(root){
   });
 }
 
-const LIKE_POP_MS=1080;
+const LIKE_POP_MS=1200;
 
 function prefersReducedMotion(){
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
