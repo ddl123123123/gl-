@@ -15,10 +15,13 @@
   position:relative;width:100%;height:100%;
 }
 @media(prefers-reduced-motion:no-preference){
-  .yk-page-enter{animation:yk-page-appear var(--yk-page-duration) var(--yk-ease-out)}
+  .yk-page-enter::after{
+    content:"";position:absolute;z-index:1;inset:0;background:var(--yk-paper);pointer-events:none;
+    opacity:0;animation:yk-page-appear var(--yk-page-duration) var(--yk-ease-out);
+  }
   .yk-discovery-reveal{animation:yk-discovery-reveal var(--yk-page-duration) var(--yk-ease-out)}
 }
-@keyframes yk-page-appear{from{filter:brightness(.89)}to{filter:brightness(1)}}
+@keyframes yk-page-appear{from{opacity:.12}to{opacity:0}}
 @keyframes yk-discovery-reveal{from{opacity:.22}to{opacity:0}}
 .screen-view[data-screen="2079:2"]{touch-action:pan-y}
 .yk-bottom{
@@ -27,6 +30,16 @@
 }
 .yk-bottom button{border:0;background:transparent;display:grid;justify-items:center;align-content:start;gap:5px;font-size:11px;color:var(--yk-muted);cursor:pointer}
 .yk-tab-icon{display:grid;place-items:center;width:46px;height:31px;border-radius:20px}
+.yk-library-tabs{position:absolute;z-index:3;left:12px;top:103px;display:flex;align-items:stretch;gap:47px}
+.yk-library-tabs button{
+  position:relative;min-width:69px;height:43px;padding:0 8px;border:0;border-radius:9px;
+  background:transparent;color:var(--yk-muted);text-align:left;font-size:15px;cursor:pointer;
+}
+.yk-library-tabs button[aria-pressed="true"]{font-weight:700;color:var(--yk-brand)}
+.yk-library-tabs button[aria-pressed="true"]::after{
+  content:"";position:absolute;bottom:1px;left:8px;width:32px;height:3px;border-radius:3px;background:var(--yk-accent);
+}
+.yk-purchased{position:absolute;z-index:2;inset:166px 20px 102px;overflow:auto;overscroll-behavior:contain}
 .yk-bottom button[aria-current="page"]{font-weight:700;color:var(--yk-brand)}
 .yk-bottom button[aria-current="page"] .yk-tab-icon{background:linear-gradient(135deg,var(--yk-accent-light),var(--yk-accent));color:var(--yk-on-accent)}
 [data-theme="rose"] .yk-bottom button[aria-current="page"] .yk-tab-icon{color:white}

@@ -1,5 +1,5 @@
 import React from 'react';
-const imgVector = "./assets/36423a83-82a2-4a02-a746-132e8ba8212f.png";
+const imgVector = "./assets/36423a83-82a2-4a02-a746-132e8ba8212f.webp";
 const imgVector1 = "./assets/894e39a8-bdc2-4b51-b5eb-3d4ff065088d.svg";
 const imgGroup = "./assets/45667eb5-1e00-436d-9d71-f323d81a4a1b.svg";
 const imgVector2 = "./assets/92484f38-4aba-4537-a3ae-087ffe3beb2f.svg";

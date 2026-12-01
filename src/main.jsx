@@ -14,7 +14,7 @@ import Screen11 from './screens/Screen11.jsx';
 import {SCREENS} from './routes.js';
 import {HOTSPOTS} from './hotspots.js';
 import {THEMES, applyArtworkTheme} from './themes.js';
-import {DRAMAS, EXTRA_SCREENS, BottomTabs, SideAction, Icon, Feed, Community, Group, Purchased, EpisodeList, Bills, CreatorApplication, Comments, Support, SupportBubble, Settings, FeedbackSettings} from './features.jsx';
+import {DRAMAS, EXTRA_SCREENS, BottomTabs, SideAction, Icon, Feed, Community, Group, LibraryTabs, Purchased, EpisodeList, Bills, CreatorApplication, Comments, Support, SupportBubble, Settings, FeedbackSettings} from './features.jsx';
 import './styles.css';
 import './features.css';
 
@@ -169,7 +169,7 @@ function LikeControl({box, liked, onChange}){
     {liked&&<svg className="liked-heart" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 21.4 3.4 13C-2.3 7.4 5.4.2 10.6 5.3L12 6.7l1.4-1.4C18.6.2 26.3 7.4 20.6 13Z" />
     </svg>}
-    {popping&&<img className="like-sticker" src="./assets/like-sticker.png" alt=""
+    {popping&&<img className="like-sticker" src="./assets/like-sticker.webp" alt=""
       style={{'--like-pop-duration':`${LIKE_POP_MS}ms`}}
       onAnimationEnd={finishAnimation} />}
   </div>;
@@ -212,7 +212,9 @@ function App(){
   const currentName=EXTRA_SCREENS[screenId]||SCREENS.find(s=>s.id===screenId)?.name||'发现';
   const drama=screenId==='feed'?DRAMAS[feedIndex]:DRAMAS.find(item=>item.id===dramaId)??DRAMAS[0];
   const usesEpisodeList=drama.id!=='night'&&['2079:5','2079:11'].includes(screenId);
-  const CurrentScreen=usesEpisodeList?null:COMPONENTS[screenId];
+  const isPurchased=screenId==='purchased';
+  const isLibrary=isPurchased||screenId==='2079:8';
+  const CurrentScreen=usesEpisodeList?null:isLibrary?Screen07:COMPONENTS[screenId];
   const groupKey=`${group.type}:${group.dramaId}`;
   const commentKey=`${drama.id}:${episode}`;
   const activeTab=TAB_PAGES[screenId];
@@ -340,14 +342,13 @@ function App(){
       </div>}
       <div key={discoveryMode} className="yk-discovery-reveal" aria-hidden="true"/>
     </div>;
-    if(CurrentScreen)return <CurrentScreen episode={episode} followed={followed} theme={theme} drama={drama}/>;
+    if(CurrentScreen)return <CurrentScreen episode={episode} followed={followed} theme={theme} drama={drama} headerOnly={isPurchased}/>;
     if(usesEpisodeList)return <EpisodeList drama={drama} episode={episode} onBack={goBack}
       onWatch={number=>{setEpisode(number);openScreen('2079:4');}}/>;
     if(screenId==='feed')return <Feed drama={drama} index={feedIndex} episode={episode} onBack={goBack} onComments={()=>setSheet('comments')} onNext={()=>changeFeed(1)} onTheater={openDiscoveryTheater}/>;
     if(screenId==='community')return <Community mode={communityMode} onMode={setCommunityMode} following={activity.following} onGroup={openGroup}/>;
     if(screenId==='group')return <Group group={group} following={!!activity.following[groupKey]} joined={!!activity.joined[groupKey]} messages={activity.messages[groupKey]||[]}
       onFollow={()=>toggleActivity('following',groupKey)} onJoin={()=>toggleActivity('joined',groupKey)} onSend={text=>appendActivity('messages',groupKey,text)} onBack={goBack}/>;
-    if(screenId==='purchased')return <Purchased onTab={()=>navigateTab('2079:8')} onWatch={id=>{setDramaId(id);setEpisode(1);openScreen('2079:4');}}/>;
     if(screenId==='bills')return <Bills onBack={goBack}/>;
     if(screenId==='settings')return <Settings onBack={goBack} onFeedback={()=>openScreen('feedback')}/>;
     if(screenId==='feedback')return <FeedbackSettings onBack={goBack} visible={activity.supportVisible}
@@ -399,7 +400,7 @@ function App(){
           <div className="yk-interaction-area" inert={sheet?true:undefined} onClickCapture={event=>{
             if(skipSwipeClick.current&&event.detail>0){event.stopPropagation();skipSwipeClick.current=false;}
           }}>
-          <div key={`artwork:${screenId}`} className={CurrentScreen?'figma-artwork yk-page-enter':'yk-native-artwork yk-page-enter'} ref={artworkRef} inert={CurrentScreen?true:undefined}>
+          <div key={isLibrary?'artwork:library':`artwork:${screenId}`} className={CurrentScreen?'figma-artwork yk-page-enter':'yk-native-artwork yk-page-enter'} ref={artworkRef} inert={CurrentScreen?true:undefined}>
             {renderPage()}
           </div>
           {CurrentScreen&&pageHotspots?.filter(([,box])=>!activeTab||box[1]<758).map(([label,box,destination,selectedEpisode],index)=>
@@ -423,6 +424,8 @@ function App(){
             <SideAction label="选集" name="episodes" top={616} onClick={openFeedEpisodes}/>
           </>}
           {activeTab&&<BottomTabs active={activeTab} onNavigate={navigateTab}/>}
+          {isLibrary&&<LibraryTabs purchased={isPurchased} onSwitch={navigateTab}/>}
+          {isPurchased&&<Purchased onWatch={id=>{setDramaId(id);setEpisode(1);openScreen('2079:4');}}/>}
           {activity.supportVisible&&<SupportBubble key={`support:${screenId}`} position={activity.supportPosition}
             onMove={supportPosition=>setActivity(value=>({...value,supportPosition}))}
             onOpen={()=>setSheet('support')}/>}

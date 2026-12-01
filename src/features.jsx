@@ -1,12 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react';
 
 export const DRAMAS = [
-  {id:'night', title:'长夜微光', creator:'微光放映室', category:'都市 · 悬疑', total:36, image:'594bc034-5775-49b4-b421-b4ae31443c0b.png', line:'这一次，我不会再错过你。'},
-  {id:'heart', title:'偏偏心动', creator:'心动企划', category:'都市 · 甜宠', total:48, image:'667a5d18-7c25-4c29-8b09-5c87dac27bbf.png', line:'原来，心动这件事藏不住。'},
-  {id:'reunion', title:'重逢时分', creator:'未完剧场', category:'情感 · 治愈', total:32, image:'e5fba190-bd4d-49aa-ac6c-e13f7e3e8a0f.png', line:'好久不见，你还记得我吗？'},
-  {id:'spring', title:'春日来信', creator:'纸飞机工作室', category:'青春 · 成长', total:24, image:'81e96e85-bc3a-4072-836a-267294ce2a9e.png', line:'如果春天有回信，我想寄给你。'},
-  {id:'wind', title:'归途有风', creator:'归途影像', category:'都市 · 励志', total:40, image:'fa8b6ff0-257e-42ca-8ca3-d99f95785475.png', line:'无论走多远，总有一盏灯等你。'},
-  {id:'sea', title:'她从海上来', creator:'潮汐放映室', category:'悬疑 · 奇遇', total:30, image:'21503659-854d-498c-b930-c275f4ef4775.png', line:'她带来的消息，改变了一切。'},
+  {id:'night', title:'长夜微光', creator:'微光放映室', category:'都市 · 悬疑', total:36, image:'594bc034-5775-49b4-b421-b4ae31443c0b.webp', line:'这一次，我不会再错过你。'},
+  {id:'heart', title:'偏偏心动', creator:'心动企划', category:'都市 · 甜宠', total:48, image:'667a5d18-7c25-4c29-8b09-5c87dac27bbf.webp', line:'原来，心动这件事藏不住。'},
+  {id:'reunion', title:'重逢时分', creator:'未完剧场', category:'情感 · 治愈', total:32, image:'e5fba190-bd4d-49aa-ac6c-e13f7e3e8a0f.webp', line:'好久不见，你还记得我吗？'},
+  {id:'spring', title:'春日来信', creator:'纸飞机工作室', category:'青春 · 成长', total:24, image:'81e96e85-bc3a-4072-836a-267294ce2a9e.webp', line:'如果春天有回信，我想寄给你。'},
+  {id:'wind', title:'归途有风', creator:'归途影像', category:'都市 · 励志', total:40, image:'fa8b6ff0-257e-42ca-8ca3-d99f95785475.webp', line:'无论走多远，总有一盏灯等你。'},
+  {id:'sea', title:'她从海上来', creator:'潮汐放映室', category:'悬疑 · 奇遇', total:30, image:'21503659-854d-498c-b930-c275f4ef4775.webp', line:'她带来的消息，改变了一切。'},
 ];
 export const TABS = [
   ['发现','home','2079:2'],['追剧','bookmark','2079:8'],
@@ -148,7 +148,7 @@ export function FeedbackSettings({onBack,visible,onToggle,onSupport}){
   </section>;
 }
 function Poster({drama,className=''}){
-  return <img className={className} src={'./assets/'+drama.image} alt="" />;
+  return <img className={className} src={'./assets/'+drama.image} alt="" decoding="async" />;
 }
 export function Feed({drama,index,episode,onBack,onComments,onNext,onTheater}){
   return <section className="yk-feed">
@@ -201,10 +201,14 @@ export function Group({group,following,joined,messages,onFollow,onJoin,onSend,on
     {joined?<Composer placeholder="发一条群消息" onSend={onSend}/>:<p className="yk-muted">加入群聊后即可发言</p>}
   </section>;
 }
-export function Purchased({onTab,onWatch}){
-  return <section className="yk-page">
-    <MobileHeader title="追剧"/>
-    <div className="yk-segments"><button type="button" aria-pressed={false} onClick={onTab}>追剧</button><button type="button" aria-pressed="true">已购买</button></div>
+export function LibraryTabs({purchased,onSwitch}){
+  return <div className="yk-library-tabs" role="group" aria-label="追剧分类">
+    <button type="button" aria-pressed={!purchased} onClick={()=>onSwitch('2079:8')}>追剧</button>
+    <button type="button" aria-pressed={purchased} onClick={()=>onSwitch('purchased')}>已购买</button>
+  </div>;
+}
+export function Purchased({onWatch}){
+  return <section className="yk-purchased" aria-label="已购买剧集">
     <div className="yk-group-list">{PURCHASES.map(({id,drama,date})=><button key={id} type="button" className="yk-group-card" onClick={()=>onWatch(drama.id)}>
       <Poster drama={drama}/><span><strong>{drama.title}</strong><small>{date} · 全剧已解锁</small></span><em>观看</em>
     </button>)}</div>

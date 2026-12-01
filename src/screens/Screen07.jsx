@@ -1,24 +1,23 @@
 import React from 'react';
-const imgRectangle1 = "./assets/d583668f-007b-4343-bef3-9c0ac4d6d0f5.png";
-const imgRectangle3 = "./assets/9847c46d-7b4c-4939-b75b-1a09bf1d863d.png";
-const imgVector6 = "./assets/9e6f63ee-a709-4c0e-a07b-d7c37575ed71.png";
+const imgRectangle1 = "./assets/d583668f-007b-4343-bef3-9c0ac4d6d0f5.webp";
+const imgRectangle3 = "./assets/58274fbe-e119-4657-bc7a-bc1fab1800f7.webp";
+const imgVector6 = "./assets/9e6f63ee-a709-4c0e-a07b-d7c37575ed71.webp";
 const imgRectangle4 = "./assets/504cfe1c-a1b9-4d6b-a435-222ace814f5c.png";
-const imgVector7 = "./assets/667a5d18-7c25-4c29-8b09-5c87dac27bbf.png";
-const imgRectangle5 = "./assets/dd01da92-d9dc-4fa2-81ca-a0153b5bc2e6.png";
-const imgVector8 = "./assets/e5fba190-bd4d-49aa-ac6c-e13f7e3e8a0f.png";
-const imgRectangle6 = "./assets/f27cb847-0af3-4893-acdd-5fd9cbde3f5c.png";
-const imgVector9 = "./assets/81e96e85-bc3a-4072-836a-267294ce2a9e.png";
+const imgVector7 = "./assets/667a5d18-7c25-4c29-8b09-5c87dac27bbf.webp";
+const imgRectangle5 = "./assets/4e49bd6d-8f87-4626-9bda-6260b28fb0de.webp";
+const imgVector8 = "./assets/e5fba190-bd4d-49aa-ac6c-e13f7e3e8a0f.webp";
+const imgRectangle6 = "./assets/bc337cfc-90e8-4a3b-a01b-9cc2c996da78.webp";
+const imgVector9 = "./assets/81e96e85-bc3a-4072-836a-267294ce2a9e.webp";
 const imgRectangle7 = "./assets/355448c6-6da2-42b9-9663-d32cb8986bb7.png";
-const imgVector10 = "./assets/fa8b6ff0-257e-42ca-8ca3-d99f95785475.png";
-const imgRectangle8 = "./assets/0a93cd2e-fc66-4dc8-bcaa-a4513b409455.png";
-const imgVector11 = "./assets/21503659-854d-498c-b930-c275f4ef4775.png";
+const imgVector10 = "./assets/fa8b6ff0-257e-42ca-8ca3-d99f95785475.webp";
+const imgRectangle8 = "./assets/0a93cd2e-fc66-4dc8-bcaa-a4513b409455.webp";
+const imgVector11 = "./assets/21503659-854d-498c-b930-c275f4ef4775.webp";
 const imgGroup = "./assets/674bf15b-7577-49a5-a3b3-9cff7862a939.svg";
 const imgGroup1 = "./assets/6277c178-cdd6-41e8-a2cd-2f532f5340ec.svg";
 const imgVector = "./assets/47ed571a-3534-4c75-9d51-6ab2d202b742.svg";
 const imgVector1 = "./assets/2e55825b-6528-4abb-8bf8-b817f9cd28b2.svg";
 const imgVector2 = "./assets/abb3e106-84a3-465d-95d8-bdf494e23520.svg";
 const imgGroup2 = "./assets/1b67b795-c923-48c4-b718-68e3dd5e3b33.svg";
-const imgVector3 = "./assets/2555529e-9d7d-4204-9e06-0e8a4333aa3a.svg";
 const imgVector4 = "./assets/c718a7cf-83f9-4c2b-89e4-177f1499b8e3.svg";
 const imgRectangle = "./assets/a198f754-9af1-4985-b8dc-6cc6936e7901.svg";
 const imgVector5 = "./assets/a5a928a9-3678-478a-a617-b1732d697762.svg";
@@ -32,13 +31,13 @@ const imgGroup6 = "./assets/6b81311c-2fb8-4508-aa12-43456f591c62.svg";
 const img = "./assets/062b8f4c-1ff5-467f-b7d3-8d7a9c2f051d.svg";
 const img1 = "./assets/95b4372e-20d6-4777-99ca-60768b606207.svg";
 
-export default function Component07() {
+export default function Component07({headerOnly=false}) {
   return (
     <div className="relative size-full" data-node-id="2079:8" data-name="07 · 我的追剧">
       <div className="absolute contents inset-0" data-node-id="2079:388" data-name="app-library">
         <div className="absolute contents inset-0" data-node-id="2079:389" data-name="Group">
           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup} />
-          <div className="absolute bg-white border border-[#f3e3ec] border-solid h-[402px] left-[12px] rounded-[24px] shadow-[0px_4px_12px_0px_rgba(51,20,38,0.08)] top-[346px] w-[369px]" data-node-id="2079:391" data-name="追剧卡片组 / 已追剧剧集" />
+          {!headerOnly&&<div className="absolute bg-white border border-[#f3e3ec] border-solid h-[402px] left-[12px] rounded-[24px] shadow-[0px_4px_12px_0px_rgba(51,20,38,0.08)] top-[346px] w-[369px]" data-node-id="2079:391" data-name="追剧卡片组 / 已追剧剧集" />}
           <p className="[word-break:break-word] absolute font-['Noto_Sans_SC:Bold'] font-bold inset-[1.76%_86.77%_96.36%_6.11%] leading-[normal] text-[13px] text-[color:var(--yk-app-text,#201420)]" data-node-id="2079:392">
             9:41
           </p>
@@ -66,13 +65,7 @@ export default function Component07() {
               <img alt="" className="block max-w-none size-full" src={imgGroup2} />
             </div>
           </div>
-          <p className="[word-break:break-word] absolute font-['Noto_Sans_SC:Bold'] font-bold inset-[13.5%_87.28%_84.39%_5.09%] leading-[normal] text-[15px] text-[color:var(--yk-admin-brand,#ac2065)]" data-node-id="2079:405">{`追剧 `}</p>
-          <a className="[word-break:break-word] absolute block cursor-pointer font-['Noto_Sans_SC:Regular'] font-normal inset-[13.5%_50.13%_84.39%_34.61%] leading-[0] text-[15px] text-[color:var(--yk-app-muted,#695b69)]" data-node-id="2079:406">
-            <p className="leading-[normal]">已购买</p>
-          </a>
-          <div className="absolute inset-[16.67%_86.77%_82.98%_5.09%]" data-node-id="2079:407" data-name="Vector">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector3} />
-          </div>
+          {!headerOnly&&<>
           <div className="absolute inset-[19.48%_5.09%_66.43%_5.09%]" data-node-id="2079:408" data-name="Vector">
             <div className="absolute inset-[-10%_-4.53%_-16.67%_-4.53%]">
               <img alt="" className="block max-w-none size-full" src={imgVector4} />
@@ -271,6 +264,7 @@ export default function Component07() {
           <div className="absolute h-[7px] left-[20px] top-[336px] w-[36px]" data-node-id="2079:495" data-name="追剧 / 已追剧标题手绘线">
             <img alt="" className="absolute block inset-0 max-w-none size-full" src={img1} />
           </div>
+          </>}
         </div>
       </div>
     </div>

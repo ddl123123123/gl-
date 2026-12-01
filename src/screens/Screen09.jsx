@@ -1,6 +1,6 @@
 import React from 'react';
 import {Icon} from '../features.jsx';
-const imgVector4 = "./assets/7b0bc71d-278f-4c91-88d7-8463c9dd9ac9.png";
+const imgVector4 = "./assets/7b0bc71d-278f-4c91-88d7-8463c9dd9ac9.webp";
 const imgGroup = "./assets/03fe2dee-390c-45ac-89df-8689d491871d.svg";
 const imgGroup1 = "./assets/470109a2-5051-4a4e-b2b1-3b727771a653.svg";
 const imgVector = "./assets/8b5d6bcd-91f0-4d73-903d-e9c2ede51e53.svg";
